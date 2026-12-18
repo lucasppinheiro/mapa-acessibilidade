@@ -1,0 +1,22 @@
+name: Manter demo ativa
+
+# O MongoDB Atlas pausa o banco gratuito depois de 30 dias sem conexões, e a demo
+# deixa de abrir. Uma visita por semana acorda o serviço no Render, que se conecta ao banco.
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  visitar:
+    name: Consultar locais na demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Consultar a API, esperando o serviço acordar
+        run: >
+          curl --fail --silent --show-error --output /dev/null
+          --retry 6 --retry-delay 30 --retry-all-errors --max-time 120
+          https://acessamapa.onrender.com/api/v1/locais
