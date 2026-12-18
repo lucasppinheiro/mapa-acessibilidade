@@ -39,6 +39,8 @@ Controles esperados:
 5. dataset sintético carregado pelo seed idempotente;
 6. conta moderadora mantida fora do repositório.
 
+O Atlas pausa o cluster gratuito depois de 30 dias sem conexões. Para evitar isso, o workflow [Manter demo ativa](../.github/workflows/manter-demo-ativa.yml) consulta a demo toda segunda-feira. Se o cluster for pausado mesmo assim, use **Resume** no painel do Atlas e faça um novo deploy no Render.
+
 Se a URI ou a senha do banco for alterada, atualize `MONGODB_URI` no Render e execute um novo deploy. Uma falha `bad auth` indica credencial inválida; uma falha `querySrv` aponta para resolução DNS ou endereço incorreto do cluster.
 
 ## Geocodificação
